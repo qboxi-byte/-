@@ -1,0 +1,162 @@
+1 1
+ 
+<!doctype html>
+2 2
+ 
+<html lang="zh-CN">
+3 3
+ 
+  <head>
+4 4
+ 
+    <meta charset="UTF-8" />
+5 
+-
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+6 
+-
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+5
++
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+6
++
+    <meta name="theme-color" content="#FAF8F5" />
+7
++
+    <meta name="description" content="小狗钱钱 - 记录每一天的小美好，日历待办 & 情绪日记" />
+8
++
+    
+9
++
+    <!-- Favicon -->
+10
++
+    <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+11
++
+    
+12
++
+    <!-- PWA Manifest -->
+13
++
+    <link rel="manifest" href="./manifest.json" />
+14
++
+    
+15
++
+    <!-- iOS PWA 支持 -->
+16
++
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+17
++
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+18
++
+    <meta name="apple-mobile-web-app-title" content="小狗钱钱" />
+19
++
+    <link rel="apple-touch-icon" href="./apple-touch-icon.png" />
+20
++
+    
+21
++
+    <!-- 启动画面配置（iOS） -->
+22
++
+    <meta name="apple-touch-startup-image" content="./apple-touch-icon.png" />
+23
++
+    
+24
++
+    <!-- 防止 iOS 点击高亮 -->
+25
++
+    <meta name="format-detection" content="telephone=no" />
+26
++
+    <meta name="msapplication-tap-highlight" content="no" />
+27
++
+    
+7 28
+ 
+    <title>小狗钱钱 - 记录每一天的小美好</title>
+8 29
+ 
+    <script type="module">
+9 30
+ 
+      if (import.meta.hot?.on) {
+10 31
+ 
+        import.meta.hot.on('vite:error', (error) => {
+11 32
+ 
+          if (error.err) {
+12 33
+ 
+            console.error(
+13 34
+ 
+              [error.err.message, error.err.frame].filter(Boolean).join('\n'),
+14 35
+ 
+            )
+15 36
+ 
+          }
+16 37
+ 
+        })
+17 38
+ 
+      }
+18 39
+ 
+    <\/script>
+19 40
+ 
+  </head>
+20 41
+ 
+  <body>
+21 42
+ 
+    <div id="root"></div>
+22 43
+ 
+    <script type="module" src="/src/main.tsx"><\/script>
+44
++
+    <script>
+45
++
+      if ('serviceWorker' in navigator) {
+46
++
+        window.addEventListener('load', () => {
+47
++
+          navigator.serviceWorker.register('./sw.js').catch(() => {});
+48
++
+        });
+49
++
+      }
+50
++
+    <\/script>
+23 51
+ 
+  </body>
+24 52
+ 
+</html>

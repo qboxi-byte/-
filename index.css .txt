@@ -1,0 +1,417 @@
+1 1
+ 
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@400;500;600;700&family=Noto+Sans+SC:wght@300;400;500;700&family=Noto+Serif+SC:wght@400;500;600;700&display=swap');
+2 2
+ 
+ 
+3 3
+ 
+@tailwind base;
+4 4
+ 
+@tailwind components;
+5 5
+ 
+@tailwind utilities;
+6 6
+ 
+ 
+7 7
+ 
+:root {
+8 8
+ 
+  font-family: 'Inter', 'Noto Sans SC', system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+9 9
+ 
+  line-height: 1.6;
+10 10
+ 
+  font-weight: 400;
+11 11
+ 
+  color-scheme: light;
+12 12
+ 
+  font-synthesis: none;
+13 13
+ 
+  text-rendering: optimizeLegibility;
+14 14
+ 
+  -webkit-font-smoothing: antialiased;
+15 15
+ 
+  -moz-osx-font-smoothing: grayscale;
+16 16
+ 
+}
+17 17
+ 
+ 
+18 18
+ 
+body {
+19 19
+ 
+  margin: 0;
+20 20
+ 
+  min-width: 320px;
+21 21
+ 
+  min-height: 100vh;
+22
++
+  min-height: 100dvh;
+22 23
+ 
+  background: #FAF8F5;
+23 24
+ 
+  color: #4A3F32;
+25
++
+  -webkit-tap-highlight-color: transparent;
+26
++
+  overscroll-behavior-y: none;
+24 27
+ 
+}
+25 28
+ 
+ 
+26 29
+ 
+#root {
+27 30
+ 
+  width: 100%;
+28 31
+ 
+  min-height: 100vh;
+32
++
+  min-height: 100dvh;
+33
++
+  padding-top: env(safe-area-inset-top);
+34
++
+  padding-bottom: env(safe-area-inset-bottom);
+35
++
+  padding-left: env(safe-area-inset-left);
+36
++
+  padding-right: env(safe-area-inset-right);
+29 37
+ 
+}
+30 38
+ 
+ 
+31 39
+ 
+@layer components {
+32 40
+ 
+  .card {
+33 41
+ 
+    background: #FFFFFF;
+34 42
+ 
+    border: 1px solid #E8E1D5;
+35 43
+ 
+    border-radius: 20px;
+36 44
+ 
+    box-shadow: 0 1px 3px rgba(51, 43, 34, 0.04), 0 4px 12px rgba(51, 43, 34, 0.06);
+37 45
+ 
+  }
+38 46
+ 
+  
+39 47
+ 
+  .card-elevated {
+40 48
+ 
+    background: #FFFFFF;
+41 49
+ 
+    border: 1px solid #E8E1D5;
+42 50
+ 
+    border-radius: 24px;
+43 51
+ 
+    box-shadow: 0 4px 8px rgba(51, 43, 34, 0.06), 0 16px 40px rgba(51, 43, 34, 0.08);
+44 52
+ 
+  }
+45 53
+ 
+  
+46 54
+ 
+  .card-subtle {
+47 55
+ 
+    background: #F5F1EB;
+48 56
+ 
+    border-radius: 16px;
+49 57
+ 
+  }
+50 58
+ 
+  
+51 59
+ 
+  .btn-primary {
+52 60
+ 
+    background: #4A3F32;
+53 61
+ 
+    color: #FAF8F5;
+54 62
+ 
+    border-radius: 14px;
+55 63
+ 
+    font-weight: 500;
+56 64
+ 
+    transition: all 0.2s ease;
+57 65
+ 
+  }
+58 66
+ 
+  
+59 67
+ 
+  .btn-primary:hover {
+60 68
+ 
+    background: #332B22;
+61 69
+ 
+  }
+62 70
+ 
+  
+63 71
+ 
+  .btn-primary:active {
+64 72
+ 
+    transform: scale(0.98);
+65 73
+ 
+  }
+66 74
+ 
+  
+67 75
+ 
+  .btn-secondary {
+68 76
+ 
+    background: #F5F1EB;
+69 77
+ 
+    color: #4A3F32;
+70 78
+ 
+    border-radius: 14px;
+71 79
+ 
+    font-weight: 500;
+72 80
+ 
+    transition: all 0.2s ease;
+73 81
+ 
+  }
+74 82
+ 
+  
+75 83
+ 
+  .btn-secondary:hover {
+76 84
+ 
+    background: #E8E1D5;
+77 85
+ 
+  }
+78 86
+ 
+  
+79 87
+ 
+  .btn-secondary:active {
+80 88
+ 
+    transform: scale(0.98);
+81 89
+ 
+  }
+82 90
+ 
+  
+83 91
+ 
+  .btn-ghost {
+84 92
+ 
+    color: #7D6E57;
+85 93
+ 
+    border-radius: 12px;
+86 94
+ 
+    font-weight: 500;
+87 95
+ 
+    transition: all 0.2s ease;
+88 96
+ 
+  }
+89 97
+ 
+  
+90 98
+ 
+  .btn-ghost:hover {
+91 99
+ 
+    background: #F5F1EB;
+92 100
+ 
+    color: #4A3F32;
+93 101
+ 
+  }
+94 102
+ 
+  
+95 103
+ 
+  .input-field {
+96 104
+ 
+    background: #FAF8F5;
+97 105
+ 
+    border: 1px solid #E8E1D5;
+98 106
+ 
+    border-radius: 14px;
+99 107
+ 
+    color: #4A3F32;
+100 108
+ 
+    transition: all 0.2s ease;
+101 109
+ 
+  }
+102 110
+ 
+  
+103 111
+ 
+  .input-field:focus {
+104 112
+ 
+    border-color: #B8A88E;
+105 113
+ 
+    outline: none;
+106 114
+ 
+    box-shadow: 0 0 0 3px rgba(184, 168, 142, 0.15);
+107 115
+ 
+  }
+108 116
+ 
+  
+109 117
+ 
+  .input-field::placeholder {
+110 118
+ 
+    color: #B8A88E;
+111 119
+ 
+  }
+112 120
+ 
+  
+113 121
+ 
+  .text-display {
+114 122
+ 
+    font-family: 'Playfair Display', 'Noto Serif SC', serif;
+115 123
+ 
+  }
+116 124
+ 
+}
+117 125
+ 
+ 
+118 126
+ 
+@layer utilities {
+119 127
+ 
+  .text-balance {
+120 128
+ 
+    text-wrap: balance;
+121 129
+ 
+  }
+122 130
+ 
+}
+123 131
+ 
+ 
+124 132
+ 
+.scrollbar-hide {
+125 133
+ 
+  -ms-overflow-style: none;
+126 134
+ 
+  scrollbar-width: none;
+127 135
+ 
+}
+128 136
+ 
+ 
+129 137
+ 
+.scrollbar-hide::-webkit-scrollbar {
+130 138
+ 
+  display: none;
+131 139
+ 
+}
